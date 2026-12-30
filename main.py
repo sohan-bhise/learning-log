@@ -1,9 +1,14 @@
-from meal_functions import add_meal, count_calories
+
+from meal_functions import Functions
 
 meal = []
 
 while True:
-    name = input("What type of meal did you have? (Breakfast, Lunch, Snacks, Dinner): ")
+    name = input(
+        "What type of meal did you have? "
+        "(Breakfast, Lunch, Snacks, Dinner): "
+    )
+
     food = input("What food did you have? ")
 
     try:
@@ -17,9 +22,11 @@ while True:
         print("Please enter a valid number.")
         continue
 
-    add_meal(name, food, calories)
+    Functions.add_meal(meal, name, food, calories)
 
-    choice = input("Do you want to add another meal? (yes/no): ").lower()
+    choice = input(
+        "Do you want to add another meal? (yes/no): "
+    ).lower()
 
     if choice != "yes":
         break
@@ -30,4 +37,4 @@ print("\nRegistered Meals:")
 for i in meal:
     print(i)
 
-print("\nTotal Calories:", count_calories(meal))
+print("\nTotal Calories:", Functions.count_calories(meal))
